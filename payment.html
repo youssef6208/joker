@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تأكيد الحجز | TM Medical</title><link rel="stylesheet" href="style.css">
+<style>
+.booking-page{background:linear-gradient(145deg,#f3f5f8,#fff);min-height:78vh;padding:48px 0 64px}
+.booking-box{max-width:780px;margin:auto;background:#fff;border:1px solid #d8dee7;border-radius:24px;padding:clamp(20px,4vw,38px);box-shadow:0 18px 50px #101f3b12}
+.booking-top{text-align:center;margin-bottom:26px}.booking-icon{width:66px;height:66px;border-radius:20px;background:#101f3b;color:#d7deea;display:grid;place-items:center;font-size:30px;margin:0 auto 14px}
+.booking-box h1{color:#101f3b;margin:0 0 10px;font-size:clamp(27px,4vw,36px)}.booking-intro{color:#68758a;line-height:1.9;margin:0 auto;max-width:560px;font-size:14px}
+.booking-summary{background:#f1f3f7;border:1px solid #dce2eb;border-radius:16px;padding:18px 20px;margin:24px 0;color:#1c2a40;line-height:1.9}.booking-summary strong{color:#101f3b}.booking-summary ul{margin:8px 0 0;padding-right:22px}
+.booking-form{display:grid;gap:17px;margin-top:22px}.booking-form label{display:grid;gap:8px;color:#26364f;font-weight:700;font-size:14px}.booking-form input,.booking-form textarea{width:100%;box-sizing:border-box;border:1px solid #d8dee7;border-radius:12px;padding:14px 15px;font:inherit;background:#fff;color:#1c2a40;outline:none}.booking-form input:focus,.booking-form textarea:focus{border-color:#263f68;box-shadow:0 0 0 3px #263f6818}.booking-form textarea{min-height:100px;resize:vertical}.booking-submit{border:0;border-radius:12px;padding:15px 20px;background:#101f3b;color:#fff;font:700 16px Cairo,sans-serif;cursor:pointer;transition:.2s}.booking-submit:hover{background:#263f68;transform:translateY(-1px)}.booking-note{background:#eef1f5;border:1px solid #dce2eb;padding:13px 15px;border-radius:12px;color:#59677e;line-height:1.9;font-size:13px}.booking-back{display:inline-block;margin-top:20px;color:#263f68;font-weight:700}.booking-message{font-weight:700;line-height:1.8}.booking-steps{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}.booking-steps span{font-size:12px;color:#52617a;background:#f1f3f7;border:1px solid #e0e5ed;padding:7px 12px;border-radius:30px}
+@media(max-width:600px){.booking-page{padding:25px 0 40px}.booking-box{border-radius:18px}.booking-summary{padding:15px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="container nav"><a class="logo" href="index.html"><span class="logo-mark">TM</span><span>TM <b>MEDICAL</b></span></a><a class="nav-cta" href="index.html#products">العودة للمنتجات</a></div></header>
+<main class="booking-page"><div class="container"><section class="booking-box">
+<div class="booking-top"><div class="booking-icon" aria-hidden="true">✓</div><h1>تأكيد الحجز</h1><p class="booking-intro">راجع المنتجات المطلوبة وسجّل بيانات التواصل، ثم أكّد الحجز. سيتواصل معك فريق TM Medical عبر واتساب لتأكيد التوافر والتفاصيل والسعر.</p><div class="booking-steps"><span>1. مراجعة الطلب</span><span>2. بيانات التواصل</span><span>3. تأكيد الحجز</span></div></div>
+<div class="booking-summary"><strong>ملخص الحجز</strong><div id="order-items">جارٍ تحميل المنتجات...</div></div>
+<form id="booking-form" class="booking-form">
+<label>الاسم بالكامل<input name="customerName" type="text" autocomplete="name" required placeholder="اكتب اسمك بالكامل"></label>
+<label>رقم الهاتف<input name="customerPhone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+()\\s-]{8,20}" placeholder="رقم الهاتف للتواصل"></label>
+<label>ملاحظات إضافية (اختياري)<textarea name="notes" placeholder="اكتب أي تفاصيل أو استفسارات تخص الحجز"></textarea></label>
+<div class="booking-note">تأكيد الحجز لا يتطلب دفعًا إلكترونيًا من هذه الصفحة. سيتم إرسال تفاصيل طلبك إلى واتساب المتجر، وسيتم تأكيد السعر والتوافر معك قبل إتمام الطلب.</div>
+<button class="booking-submit" type="submit">تأكيد الحجز عبر واتساب</button>
+</form>
+<p id="form-message" class="booking-message" role="status"></p>
+<a class="booking-back" href="index.html">العودة إلى الصفحة الرئيسية</a>
+</section></div></main>
+<script>
+const form=document.getElementById('booking-form'),message=document.getElementById('form-message'),orderItems=document.getElementById('order-items');
+let orderCart=[];try{orderCart=JSON.parse(localStorage.getItem('tmMedicalCart')||'[]');if(!Array.isArray(orderCart))orderCart=[]}catch(e){orderCart=[]}
+if(orderCart.length){orderItems.innerHTML='<ul>'+orderCart.map(x=>`<li>${String(x.name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))} — الكمية: ${Number(x.qty)||1}</li>`).join('')+'</ul>'}else{orderItems.textContent='السلة فارغة. ارجع للمنتجات وأضف المنتجات التي تريد حجزها.'}
+form.addEventListener('submit',e=>{
+ e.preventDefault();if(!orderCart.length){message.textContent='السلة فارغة. أضف منتجًا واحدًا على الأقل قبل تأكيد الحجز.';message.style.color='#a34c4c';return}if(!form.reportValidity())return;
+ const data=new FormData(form),orderId='TM-'+Date.now().toString().slice(-8);
+ const order={id:orderId,createdAt:new Date().toISOString(),customerName:String(data.get('customerName')).trim(),customerPhone:String(data.get('customerPhone')).trim(),notes:String(data.get('notes')||'').trim(),paymentMethod:'—',items:orderCart.map(item=>({name:String(item.name),qty:Number(item.qty)||1})),status:'حجز جديد'};
+ let savedOrders=[];try{savedOrders=JSON.parse(localStorage.getItem('tmMedicalOrders')||'[]');if(!Array.isArray(savedOrders))savedOrders=[]}catch(err){savedOrders=[]}savedOrders.unshift(order);
+ try{localStorage.setItem('tmMedicalOrders',JSON.stringify(savedOrders))}catch(err){message.textContent='تعذر حفظ الحجز في سجل المتصفح. تحقق من مساحة التخزين.';message.style.color='#a34c4c';return}
+ const lines=order.items.map((item,i)=>`${i+1}- ${item.name} | الكمية: ${item.qty}`).join('\n');
+ const text=`طلب تأكيد حجز من TM Medical Store\nرقم الحجز: ${orderId}\n\nالاسم: ${order.customerName}\nرقم الهاتف: ${order.customerPhone}\n\nالمنتجات المطلوبة:\n${lines}\n\nملاحظات: ${order.notes||'لا توجد'}\n\nبرجاء تأكيد توافر المنتجات والسعر وتفاصيل الحجز.`;
+ const url='https://wa.me/201040779737?text='+encodeURIComponent(text);window.open(url,'_blank','noopener,noreferrer');localStorage.removeItem('tmMedicalCart');
+ orderItems.innerHTML=`<strong>تم تسجيل الحجز بنجاح</strong><p>رقم الحجز: ${orderId}</p>`;form.reset();form.querySelector('button').disabled=true;form.querySelector('button').textContent='تم تأكيد إرسال الحجز';message.textContent='تم حفظ الحجز وفتح واتساب لإرسال التفاصيل. أكمل إرسال الرسالة إلى المتجر.';message.style.color='#263f68';
+});
+</script>
+</body></html>
